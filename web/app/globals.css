@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* =========================
+   🎨 DESIGN TOKENS (LIGHT)
+========================= */
+:root {
+  color-scheme: light;
+
+  /* BASE */
+  --background: #F6F8FC;
+  --surface: #FFFFFF;
+  --surface-muted: #EEF3FA;
+
+  /* TEXT */
+  --foreground: #0F172A;
+  --muted: #5B6475;
+
+  /* BRAND */
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-soft: #DBEAFE;
+
+  --secondary: #0F766E;
+  --secondary-soft: #CCFBF1;
+  --accent: #D97706;
+  --accent-soft: #FEF3C7;
+
+  /* UI */
+  --border: #D8E0EA;
+  --ring: rgba(29, 78, 216, 0.24);
+
+  /* FEEDBACK */
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #B91C1C;
+}
+
+/* =========================
+   🌙 DARK MODE (ACESSÍVEL)
+========================= */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #08111F;
+  --surface: #0F172A;
+  --surface-muted: #111C31;
+
+  --foreground: #E5EEF9;
+  --muted: #94A3B8;
+
+  --primary: #60A5FA;
+  --primary-hover: #3B82F6;
+  --primary-soft: #1D4ED8;
+
+  --secondary: #2DD4BF;
+  --secondary-soft: #0F766E;
+  --accent: #FBBF24;
+  --accent-soft: #92400E;
+
+  --border: #22324A;
+  --ring: rgba(96, 165, 250, 0.28);
+
+  --success: #4ADE80;
+  --warning: #FCD34D;
+  --error: #F87171;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* =========================
+   🔗 TAILWIND THEME INLINE
+========================= */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================
+   🌍 BASE GLOBAL
+========================= */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--background);
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-hover), var(--secondary));
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, color-mix(in srgb, var(--primary) 10%, transparent), transparent 34%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--secondary) 10%, transparent), transparent 30%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================
+   🧱 ELEMENTOS BASE
+========================= */
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 88%, white);
+  color: white;
+}
+
+/* =========================
+   🔲 COMPONENT HELPERS
+========================= */
+
+/* Card padrão */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+}
+
+/* Botão primário */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+/* Input padrão */
+.input {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* =========================
+   🧭 SCROLLBAR MODERNA
+========================= */
+.modern-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--surface);
+}
+
+.modern-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 9999px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--primary),
+    var(--secondary)
+  );
+  border-radius: 9999px;
+  border: 2px solid var(--surface);
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--primary-hover),
+    var(--secondary)
+  );
+}
